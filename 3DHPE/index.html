@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维人体姿态估计相关数据集、方法及指标</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="document">
+<h1>三维人体姿态估计相关数据集、方法及指标</h1>
+<nav aria-label="目录"><ul>
+<li><a href="#general">通用基准数据集概览</a></li>
+<li><a href="#sports">运动专项数据集概览</a></li>
+<li><a href="#results">代表性方法在3DPW和TotalCapture上的性能对比</a></li>
+<li><a href="#metrics">评价指标</a></li>
+</ul></nav>
+<section id="general"><h2>通用基准数据集概览</h2>
+<p>通用数据集主要面向日常活动场景，下表列举了三维人体姿态估计领域的主要基准数据集。Human3.6M（Ionescu 等，2014）包含 11 名受试者的 17 种日常动作，提供精确的关节位置标注和图像数据。MPI-INF-3DHP（Mehta 等，2017）将数据采集范围从室内扩展至户外，涵盖了绿幕摄影棚、无绿幕摄影棚和户外等多种复杂场景。3DPW（Von Marcard 等，2018）提供了户外复杂场景下的多模态数据，包括视频、IMU 信号以及高精度三维人体姿态参考标注。EMDB（Kaufmann 等，2023）使用手持 iPhone 与可穿戴电磁传感器记录了 58 分钟的野外运动数据，覆盖 81 个室内外序列和 10 名参与者，提供带全局相机与身体轨迹的 3D 姿态和形状标注。近年来，多模态融合数据集 RELI11D（Yan 等，2024）、EMHI（Fan 等，2025）、OctoNet（Yuan 等，2025）和 Ego-Exo4D（Grauman 等，2024）从 LiDAR-视觉-惯性融合、VR 头显自我中心、12 种异构传感器协同和第一/第三人称联合感知等不同维度拓展了数据多样性（注：EMHI 目前为 arXiv 预印本）。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="通用基准数据集概览">
+<table><thead>
+<tr><th scope="col">数据集</th><th scope="col">模态</th><th scope="col">主体/规模</th><th scope="col">用途</th><th scope="col">链接</th></tr>
+</thead><tbody>
+<tr><th scope="row">Human3.6M（Ionescu 等，2014）</th><td>4 RGB+深度（ToF）</td><td>11人/360万帧</td><td>室内姿态估计</td><td><a href="https://vision.imar.ro/human3.6m/description.php">链接</a></td></tr>
+<tr><th scope="row">MPI-INF-3DHP（Mehta 等，2017）</th><td>多视角RGB（14相机）</td><td>8人/130万帧</td><td>室内外姿态估计</td><td><a href="https://vcai.mpi-inf.mpg.de/3dhp-dataset/">链接</a></td></tr>
+<tr><th scope="row">TotalCapture（Trumble 等，2017）</th><td>8 RGB，13×IMU</td><td>5人/190万帧</td><td>多模态融合评估</td><td><a href="https://openresearch.surrey.ac.uk/esploro/outputs/dataset/Total-Capture/99514128502346">链接</a></td></tr>
+<tr><th scope="row">3DPW（Von Marcard 等，2018）</th><td>单目RGB，IMU（随数据发布）</td><td>60序列/5.1万帧</td><td>野外姿态估计</td><td><a href="https://virtualhumans.mpi-inf.mpg.de/3DPW/">链接</a></td></tr>
+<tr><th scope="row">EMDB（Kaufmann 等，2023）</th><td>手持iPhone相机，电磁传感器</td><td>10人/81序列/105k帧</td><td>野外全局姿态估计</td><td><a href="https://eth-ait.github.io/emdb/">链接</a></td></tr>
+<tr><th scope="row">RELI11D（Yan 等，2024）</th><td>LiDAR，RGB，IMU，Event</td><td>10人/3.32小时</td><td>多模态融合评估</td><td><a href="https://github.com/yanmn/RELI11DandLIER">链接</a></td></tr>
+<tr><th scope="row">EMHI（Fan 等，2025）</th><td>HMD立体，体戴IMU</td><td>58人/28.5小时</td><td>自我中心姿态估计</td><td><a href="https://pico-ai-team.github.io/EMHI/">链接</a></td></tr>
+<tr><th scope="row">OctoNet（Yuan 等，2025）</th><td>RGB，深度，IMU等12种</td><td>41人/6772万帧</td><td>多模态活动理解</td><td><a href="https://github.com/aiot-lab/OctoNet">链接</a></td></tr>
+<tr><th scope="row">Ego-Exo4D（Grauman 等，2024）</th><td>自我中心RGB+IMU，多视角</td><td>740人/1286小时</td><td>技能活动理解</td><td><a href="https://ego-exo4d-data.org/">链接</a></td></tr>
+</tbody></table></div></section>
+<section id="sports"><h2>运动专项数据集概览</h2>
+<p>运动场景对数据集提出了更高的要求。与日常活动数据集不同，运动数据集需要捕捉快速、大范围的动作，对采集设备的帧率和传感器同步精度要求较高。早期运动数据集主要针对特定运动类型，近年来研究重点逐渐转向更多样化和精细化的运动场景。下表列举了代表性运动专项三维人体姿态数据集。AIST++（Li 等，2021）提供 30 名舞者的 10 种舞蹈类型多视角视频与 3D 关键点标注。Fit3D（Fieraru 等，2021）通过 4 台 RGB 相机与运动捕捉系统记录了 13 名受试者的 37 种健身动作。SportsPose（Ingwersen 等，2023）使用 7 台同步高速相机捕捉 24 名受试者进行的足球、排球、棒球等 5 种高动态运动。Motion-X（Lin 等，2023）提供了 8.1 万余条动作、约 1500 万帧并配有文本描述的大规模三维全身运动序列，可为运动场景的姿态估计提供通用运动先验与预训练数据。M3GYM（Xu 等，2025）基于 8 台 RGB 摄像机在真实健身房场景中采集 50 余名受试者的多视角健身动作。AthletePose3D（Yeung 等，2025）面向田径、跑步和花样滑冰等 12 种高动态运动，提供约 130 万帧的 3D 姿态标注。CalTennis（Demler 等，2026）使用多台同步智能手机采集多视角视频，构建网球运动 3D 姿态基准。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="运动专项数据集概览">
+<table><thead>
+<tr><th scope="col">数据集</th><th scope="col">模态</th><th scope="col">主体/规模</th><th scope="col">用途</th><th scope="col">链接</th></tr>
+</thead><tbody>
+<tr><th scope="row">AIST++（Li 等，2021）</th><td>多视角视频，3D关键点</td><td>30人/10种舞蹈/1408序列</td><td>舞蹈姿态估计</td><td><a href="https://google.github.io/aistplusplus_dataset/download.html">链接</a></td></tr>
+<tr><th scope="row">Fit3D（Fieraru 等，2021）</th><td>4 RGB，VICON运动捕捉</td><td>13人/37种动作/约300万帧</td><td>健身动作评估</td><td><a href="https://fit3d.imar.ro/home">链接</a></td></tr>
+<tr><th scope="row">SportsPose（Ingwersen 等，2023）</th><td>7 RGB，无标记重建</td><td>24人/5种运动/17.6万姿态</td><td>动态运动姿态估计</td><td><a href="https://christianingwersen.github.io/SportsPose/">链接</a></td></tr>
+<tr><th scope="row">Motion-X（Lin 等，2023）</th><td>多视角视频，文本</td><td>8.1万动作/1500万帧</td><td>通用运动先验/预训练数据</td><td><a href="https://motion-x-dataset.github.io/">链接</a></td></tr>
+<tr><th scope="row">M3GYM（Xu 等，2025）</th><td>8 RGB摄像机</td><td>50+人/4700万帧</td><td>健身动作理解</td><td><a href="https://github.com/FinalYou/M3GYM">链接</a></td></tr>
+<tr><th scope="row">AthletePose3D（Yeung 等，2025）</th><td>RGB视频，MoCap</td><td>12种运动/130万帧</td><td>运动姿态估计</td><td><a href="https://github.com/calvinyeungck/AthletePose3D">链接</a></td></tr>
+<tr><th scope="row">CalTennis（Demler 等，2026）</th><td>多视角视频</td><td>40人/约1100万帧</td><td>网球多视角无标注评测</td><td><a href="https://huggingface.co/datasets/demalenk/caltennis">链接</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="results"><h2>代表性方法在3DPW和TotalCapture上的性能对比</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="代表性方法在3DPW和TotalCapture上的性能对比">
+<table class="benchmark-table"><thead>
+<tr><th rowspan="2" scope="col">方法</th><th rowspan="2" scope="col">类型</th><th rowspan="2" scope="col">输入</th><th rowspan="2" scope="col">关键点<br>来源</th><th rowspan="2" scope="col">IMU<br>数量/来源</th><th rowspan="2" scope="col" class="protocol">评测协议</th><th colspan="2" scope="colgroup">3DPW</th><th scope="col">TotalCapture</th><th rowspan="2" scope="col">链接</th></tr>
+<tr><th scope="col">MPJPE↓</th><th scope="col">PA-MPJPE↓</th><th scope="col">MPJPE↓</th></tr>
+</thead><tbody>
+<tr><th scope="row">HMR（Kanazawa 等，2018）</th><td>纯视觉</td><td>RGB</td><td>检测</td><td>—</td><td class="protocol">官方划分</td><td>130.0</td><td>76.7</td><td>—</td><td><a href="https://arxiv.org/abs/1712.06584">链接</a></td></tr>
+<tr><th scope="row">SPIN（Kolotouros 等，2019）</th><td>纯视觉</td><td>RGB</td><td>检测</td><td>—</td><td class="protocol">官方划分</td><td>96.9</td><td>59.2</td><td>—</td><td><a href="https://arxiv.org/abs/1909.12828">链接</a></td></tr>
+<tr><th scope="row">VIBE（Kocabas 等，2020）</th><td>纯视觉（时序）</td><td>RGB视频</td><td>检测</td><td>—</td><td class="protocol">官方划分</td><td>93.5</td><td>56.5</td><td>—</td><td><a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Kocabas_VIBE_Video_Inference_for_Human_Body_Pose_and_Shape_Estimation_CVPR_2020_paper.pdf#page=6">链接</a></td></tr>
+<tr><th scope="row">CLIFF（Li 等，2022）</th><td>纯视觉</td><td>RGB</td><td>检测</td><td>—</td><td class="protocol">官方划分</td><td>69.0</td><td>43.0</td><td>—</td><td><a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136650580.pdf">链接</a></td></tr>
+<tr><th scope="row">TokenHMR（Dwivedi 等，2024）</th><td>纯视觉</td><td>RGB</td><td>检测</td><td>—</td><td class="protocol">官方划分</td><td>71.0</td><td>44.3</td><td>—</td><td><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Dwivedi_TokenHMR_Advancing_Human_Mesh_Recovery_with_a_Tokenized_Pose_Representation_CVPR_2024_paper.pdf#page=7">链接</a></td></tr>
+<tr><th scope="row">WHAM（Shin 等，2024）</th><td>纯视觉（时序）</td><td>RGB视频</td><td>检测</td><td>—</td><td class="protocol">官方划分</td><td>57.8</td><td>35.9</td><td>—</td><td><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Shin_WHAM_Reconstructing_World-grounded_Humans_with_Accurate_3D_Motion_CVPR_2024_paper.pdf#page=7">链接</a></td></tr>
+<tr><th scope="row">CameraHMR（Patel 和 Black，2025）</th><td>纯视觉</td><td>RGB</td><td>检测</td><td>—</td><td class="protocol">官方划分</td><td>62.1</td><td>38.5</td><td>—</td><td><a href="https://arxiv.org/abs/2411.08128">链接</a></td></tr>
+<tr><th scope="row">RTOF（Bao 等，2024）</th><td>视觉-惯性融合</td><td>RGB+8×IMU</td><td>检测</td><td>8（真实）</td><td class="protocol">官方划分</td><td>—</td><td>—</td><td>33.7</td><td><a href="https://arxiv.org/html/2404.17837v1">链接</a></td></tr>
+<tr><th scope="row">VIMCAN（Yang 等，2026）</th><td>视觉-惯性融合</td><td>RGB+6×IMU</td><td>检测（3DPW）<br>真值（TotalCapture）</td><td>6（合成/真实）</td><td class="protocol">官方划分</td><td>45.3</td><td>—</td><td>17.2</td><td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_VIMCAN_Visual-Inertial_3D_Human_Pose_Estimation_with_Hybrid_Mamba-Cross-Attention_Network_CVPR_2026_paper.pdf#page=6">链接</a></td></tr>
+<tr><th scope="row">RobustCap（Pan 等，2023）</th><td>视觉-惯性融合</td><td>RGB+6×IMU</td><td>检测</td><td>6（合成/真实）</td><td class="protocol">官方划分</td><td>55.0</td><td>38.9</td><td>48.7</td><td><a href="https://xufeng.site/publications/2023/Fusing%20Monocular%20Images%20RobustCap.pdf#page=6">链接</a></td></tr>
+</tbody></table></div></section>
+<section id="metrics"><h2>评价指标</h2><p>三维人体姿态估计的常用评价指标主要包括：</p>
+<p class="formula"><math display="block"><mi>MPJPE</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mrow><mo>‖</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>pred</mi></msubsup><mo>−</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>gt</mi></msubsup><mo>‖</mo></mrow><mn>2</mn></msub></math></p>
+<p class="formula"><math display="block"><mi>PA</mi><mo>−</mo><mi>MPJPE</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mrow><mo>‖</mo><mi mathvariant="bold">R</mi><mo>(</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>pred</mi></msubsup><mo>)</mo><mo>−</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>gt</mi></msubsup><mo>‖</mo></mrow><mn>2</mn></msub></math></p>
+<p class="formula"><math display="block"><mi>MPJVE</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mrow><mo>‖</mo><msubsup><mi mathvariant="bold">v</mi><mi>i</mi><mi>pred</mi></msubsup><mo>−</mo><msubsup><mi mathvariant="bold">v</mi><mi>i</mi><mi>gt</mi></msubsup><mo>‖</mo></mrow><mn>2</mn></msub></math></p>
+<p class="formula"><math display="block"><msub><mi>E</mi><mi>ang</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi>arccos</mi><mo>(</mo><mfrac><mrow><mi>tr</mi><mo>(</mo><msubsup><mi mathvariant="bold">R</mi><mi>err</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msubsup><mo>)</mo><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>)</mo></math></p>
+<p>上述公式中，||·||₂ 表示 L2 欧氏范数，N 为参与统计的关节点总数。其中，MPJPE 衡量预测关节位置与真值之间的平均欧氏距离，单位为 mm，反映全局位姿的估计精度；PA-MPJPE 通过普氏分析（Procrustes analysis）消除预测与真值之间的全局旋转和平移差异，仅评估局部姿态的准确性，因而数值通常低于 MPJPE；MPJVE 衡量关节速度的平均估计误差，用于评价动作的时序一致性，其速度 v 由相邻帧的三维坐标差除以时间间隔求得，单位为 mm/s；<i>E</i><sub>ang</sub> 衡量预测旋转与真值旋转之间的角度误差，单位为度（°）。</p></section>
+</main>
+</body>
+</html>

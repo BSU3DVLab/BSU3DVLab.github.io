@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通用评估指标 · 3DHPE</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="document">
+<p><a href="../index.html#metrics">返回资料目录</a></p>
+<h1>通用评估指标(General evaluation metric)</h1>
+    <p>令 <i>N</i> 为参与统计的关节数，<i>J</i> 为三维关节位置，<i>v</i> 为关节速度。pred 表示预测，gt 表示真值。</p>
+    <div class="metric-list">
+      <section>
+        <h2>MPJPE · 平均每关节位置误差</h2>
+        <p class="formula">(1/<i>N</i>) ∑<sub>i=1</sub><sup><i>N</i></sup> ‖<i>J</i><sub>i</sub><sup>pred</sup> − <i>J</i><sub>i</sub><sup>gt</sup>‖<sub>2</sub></p>
+        <p>计算预测和真值关节位置的平均欧氏距离，通常以 mm 表示。坐标系和根关节处理遵循各基准协议。</p>
+      </section>
+      <section>
+        <h2>PA-MPJPE · 对齐后的平均每关节位置误差</h2>
+        <p class="formula">(1/<i>N</i>) ∑<sub>i=1</sub><sup><i>N</i></sup> ‖𝒯(<i>J</i><sub>i</sub><sup>pred</sup>) − <i>J</i><sub>i</sub><sup>gt</sup>‖<sub>2</sub></p>
+        <p>先用 Procrustes 对齐变换 𝒯 对齐预测姿态，再计算 MPJPE，通常以 mm 表示。常见相似变换包含旋转、平移和尺度。</p>
+      </section>
+      <section>
+        <h2>MPJVE · 平均每关节速度误差</h2>
+        <p class="formula">(1/<i>N</i>) ∑<sub>i=1</sub><sup><i>N</i></sup> ‖<i>v</i><sub>i</sub><sup>pred</sup> − <i>v</i><sub>i</sub><sup>gt</sup>‖<sub>2</sub></p>
+        <p>比较预测与真值的关节速度。相邻帧关节位置差除以时间间隔可计算速度，位置采用 mm、时间采用 s 时单位为 mm/s。</p>
+      </section>
+      <section>
+        <h2>E<sub>ang</sub> · 平均旋转角误差</h2>
+        <p class="formula">(1/<i>N</i>) ∑<sub>i=1</sub><sup><i>N</i></sup> arccos((tr(<i>R</i><sub>err,i</sub>) − 1)/2)</p>
+        <p>衡量预测旋转和真值旋转的平均夹角。<i>R</i><sub>err,i</sub> 为相对旋转矩阵，公式输出弧度，乘以 180/π 后用度（°）报告。</p>
+      </section>
+    </div>
+</main>
+</body>
+</html>

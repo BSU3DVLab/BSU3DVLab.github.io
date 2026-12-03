@@ -1,0 +1,55 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  color: #18212b;
+  background: #fff;
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.document { width: min(100% - 3rem, 64rem); margin: 0 auto; padding: 2rem 0 3rem; }
+h1, h2, h3 { line-height: 1.25; font-weight: 650; }
+h1, h2 { border-bottom: 1px solid #d8e0e8; padding-bottom: .3em; margin: 1.5rem 0 1rem; }
+h1 { margin-top: 0; font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; margin: 1.5rem 0 1rem; }
+p, ul, pre { margin: 0 0 1rem; }
+ul { padding-left: 2em; }
+li + li { margin-top: .2rem; }
+li ul { margin-bottom: 0; }
+a { color: #075cbe; text-decoration: underline; text-underline-offset: .12em; }
+:focus-visible { outline: 2px solid #075cbe; outline-offset: 3px; }
+.table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { border: 1px solid #ccd6e0; padding: .375rem .8125rem; }
+thead th { text-align: center; font-weight: 650; }
+tbody tr:nth-child(even) { background: #f3f6f8; }
+tbody th { font-weight: 600; }
+caption { text-align: left; font-weight: 600; padding-bottom: .5rem; }
+table:not(.dataset-index) { min-width: 43rem; }
+.results { min-width: 56rem !important; }
+.results td:nth-child(-n+4) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dataset-index { min-width: 59rem; }
+.dataset-index th[scope="rowgroup"] { width: 6rem; font-weight: 400; }
+.dataset-index th[scope="row"] { min-width: 8.5rem; }
+.dataset-index td:last-child { width: 27%; }
+.dataset-index td:last-child { overflow-wrap: anywhere; }
+.dataset-index tbody + tbody tr:first-child > * { border-top: 3px double #ccd6e0; }
+small { display: block; color: #4e5a67; font-size: .85rem; font-weight: 400; }
+.note { color: #4e5a67; }
+pre, .formula { background: #f3f6f8; padding: 1rem; overflow: auto; }
+pre { font-size: .875rem; }
+.formula { font: 1.05rem/1.5 Cambria, "Times New Roman", serif; }
+@media (max-width: 40rem) {
+  .document { width: calc(100% - 1.5rem); padding-top: 1rem; }
+  .dataset-index th, .dataset-index td { padding-inline: .45rem; }
+  .dataset-index th[scope="rowgroup"] { width: 5rem; }
+}
+
+.table-wrap .benchmark-table { min-width: 59rem; }
+.benchmark-table th, .benchmark-table td { padding-inline: .625rem; vertical-align: middle; }
+.benchmark-table .protocol { min-width: 5.4rem; white-space: nowrap; text-align: center; }
+.benchmark-table thead tr:last-child th,
+.benchmark-table tbody td:nth-last-child(-n+4) { white-space: nowrap; text-align: center; }
+.benchmark-table tbody td:nth-last-child(-n+4) { font-variant-numeric: tabular-nums; }
+
+.benchmark-table thead tr:first-child th:last-child { text-align: center; white-space: nowrap; }
