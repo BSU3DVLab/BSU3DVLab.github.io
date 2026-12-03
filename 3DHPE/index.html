@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>三维人体姿态估计相关数据集、方法及指标</title>
+<title>三维人体姿态估计相关数据集、方法及评估指标</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="document">
-<h1>三维人体姿态估计相关数据集、方法及指标</h1>
+<h1>三维人体姿态估计相关数据集、方法及评估指标</h1>
 <nav aria-label="目录"><ul>
 <li><a href="#general">通用基准数据集概览</a></li>
 <li><a href="#sports">运动专项数据集概览</a></li>
 <li><a href="#results">代表性方法在3DPW和TotalCapture上的性能对比</a></li>
-<li><a href="#metrics">评价指标</a></li>
+<li><a href="#metrics">评估指标</a></li>
 </ul></nav>
 <section id="general"><h2>通用基准数据集概览</h2>
 <p>通用数据集主要面向日常活动场景，下表列举了三维人体姿态估计领域的主要基准数据集。Human3.6M（Ionescu 等，2014）包含 11 名受试者的 17 种日常动作，提供精确的关节位置标注和图像数据。MPI-INF-3DHP（Mehta 等，2017）将数据采集范围从室内扩展至户外，涵盖了绿幕摄影棚、无绿幕摄影棚和户外等多种复杂场景。3DPW（Von Marcard 等，2018）提供了户外复杂场景下的多模态数据，包括视频、IMU 信号以及高精度三维人体姿态参考标注。EMDB（Kaufmann 等，2023）使用手持 iPhone 与可穿戴电磁传感器记录了 58 分钟的野外运动数据，覆盖 81 个室内外序列和 10 名参与者，提供带全局相机与身体轨迹的 3D 姿态和形状标注。近年来，多模态融合数据集 RELI11D（Yan 等，2024）、EMHI（Fan 等，2025）、OctoNet（Yuan 等，2025）和 Ego-Exo4D（Grauman 等，2024）从 LiDAR-视觉-惯性融合、VR 头显自我中心、12 种异构传感器协同和第一/第三人称联合感知等不同维度拓展了数据多样性（注：EMHI 目前为 arXiv 预印本）。</p>
@@ -63,7 +63,7 @@
 <tr><th scope="row">VIMCAN（Yang 等，2026）</th><td>视觉-惯性融合</td><td>RGB+6×IMU</td><td>检测（3DPW）<br>真值（TotalCapture）</td><td>6（合成/真实）</td><td class="protocol">官方划分</td><td>45.3</td><td>—</td><td>17.2</td><td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_VIMCAN_Visual-Inertial_3D_Human_Pose_Estimation_with_Hybrid_Mamba-Cross-Attention_Network_CVPR_2026_paper.pdf#page=6">链接</a></td></tr>
 <tr><th scope="row">RobustCap（Pan 等，2023）</th><td>视觉-惯性融合</td><td>RGB+6×IMU</td><td>检测</td><td>6（合成/真实）</td><td class="protocol">官方划分</td><td>55.0</td><td>38.9</td><td>48.7</td><td><a href="https://xufeng.site/publications/2023/Fusing%20Monocular%20Images%20RobustCap.pdf#page=6">链接</a></td></tr>
 </tbody></table></div></section>
-<section id="metrics"><h2>评价指标</h2><p>三维人体姿态估计的常用评价指标主要包括：</p>
+<section id="metrics"><h2>评估指标</h2><p>三维人体姿态估计的常用评价指标主要包括：</p>
 <p class="formula"><math display="block"><mi>MPJPE</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mrow><mo>‖</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>pred</mi></msubsup><mo>−</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>gt</mi></msubsup><mo>‖</mo></mrow><mn>2</mn></msub></math></p>
 <p class="formula"><math display="block"><mi>PA</mi><mo>−</mo><mi>MPJPE</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mrow><mo>‖</mo><mi mathvariant="bold">R</mi><mo>(</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>pred</mi></msubsup><mo>)</mo><mo>−</mo><msubsup><mi mathvariant="bold">J</mi><mi>i</mi><mi>gt</mi></msubsup><mo>‖</mo></mrow><mn>2</mn></msub></math></p>
 <p class="formula"><math display="block"><mi>MPJVE</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mrow><mo>‖</mo><msubsup><mi mathvariant="bold">v</mi><mi>i</mi><mi>pred</mi></msubsup><mo>−</mo><msubsup><mi mathvariant="bold">v</mi><mi>i</mi><mi>gt</mi></msubsup><mo>‖</mo></mrow><mn>2</mn></msub></math></p>
